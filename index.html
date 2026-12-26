@@ -693,7 +693,6 @@ const loop = looping(document.querySelector('#loop video'));
 const filmVideo = document.querySelector('#film video');
 filmVideo.volume = 0.8;
 const FILM_START = 0.1;   // the very first frame is black; the title card starts right after it
-const FILM_SCENE = 4.51;  // the studio scene, right after the title card
 const playFilm = () => filmVideo.play().catch(() => {});
 const film = {
   started: false,
@@ -702,7 +701,6 @@ const film = {
   next() {
     if (this.started) return false;
     this.started = true;
-    if (filmVideo.currentTime < FILM_SCENE) filmVideo.currentTime = FILM_SCENE;   // the title card has been on screen already
     // if the browser blocks sound without a user gesture, play muted rather than not at all
     // (a pause right after the start also rejects play(); that one is left alone)
     filmVideo.play().catch(e => { if (e.name === 'NotAllowedError') { filmVideo.muted = true; playFilm(); } });
@@ -722,7 +720,7 @@ const filmPlay = document.getElementById('film-play');
 ['pointerdown', 'pointerup'].forEach(ev => filmPlay.addEventListener(ev, e => e.stopPropagation()));   // not a jump on the timeline
 filmPlay.addEventListener('mousedown', e => e.preventDefault());      // no focus, so keys keep working as usual
 filmPlay.addEventListener('click', () => {
-  if (filmVideo.ended) { film.held = false; filmVideo.currentTime = FILM_SCENE; playFilm(); } else film.toggle();
+  if (filmVideo.ended) { film.held = false; filmVideo.currentTime = FILM_START; playFilm(); } else film.toggle();
 });
 
 /* the timeline: click or drag to jump; it never moves the slide on */
